@@ -23,7 +23,7 @@ Most ML projects stop at accuracy — they ship a model but leave users unable t
 
 | Layer | Technology |
 |---|---|
-| ML training | Azure AutoML — tries many algorithms automatically and registers the best model |
+| ML training | Azure AutoML — trains up to 5 models with 5-fold cross-validation and registers the best one |
 | AI agent | LangChain + LangGraph — ReAct reasoning loop that selects and calls analysis tools |
 | RAI analysis | scikit-learn, fairlearn, DiCE-ML — importance, error, fairness, and counterfactual tools |
 | UI | Streamlit — single-page app with three tabs |
@@ -34,7 +34,7 @@ Most ML projects stop at accuracy — they ship a model but leave users unable t
 ## 🧠 How it works
 
 ### Step 1 — Train a model
-You upload a CSV and pick a target column. The app identifies the prediction task from the target column, splits your data 80/20, uploads both splits to Azure ML as data assets, then submits an **AutoML job**. AutoML tries many algorithm and preprocessing combinations automatically and selects the best one. When the job finishes, the winning model is registered in your Azure ML workspace. See the project structure for the source files involved.
+You upload a CSV and pick a target column. The app identifies the prediction task from the target column, splits your data 80/20, uploads both splits to Azure ML as data assets, then submits an **AutoML job**. AutoML trains up to 5 models, scores each with 5-fold cross-validation (accuracy for classification, R² for regression), and selects the best one. When the job finishes, the winning model is registered in your Azure ML workspace. See the project structure for the source files involved.
 
 > Skip this step if you already have a registered model.
 
